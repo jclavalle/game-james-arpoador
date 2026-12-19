@@ -13,25 +13,26 @@ This project is a hands-on exploration of game development, from 3D scenes and g
 ## Direction
 
 - iPhone first; Android in a subsequent release using the shared codebase.
-- Proposed stack: Godot 4.8, GDScript, and Blender for original 3D assets where needed.
+- Selected stack: Godot 4.8, GDScript, and Blender for original 3D assets where needed.
 - Offline single-player gameplay. No backend or runtime AI API required.
-- Placeholder gameplay before final semi-realistic artwork.
+- Placeholder gameplay first; recognizable simplified semi-realistic characters using licensed, adapted rigs after playtesting.
 
 ## Status
 
-**Pre-development — independent technical review and setup.** There is no playable build yet.
+**Pre-development — review accepted; setup in progress.** There is no playable build yet.
 
 | Milestone | Status |
 |---|---|
-| Project planning and independent review | In progress |
-| Minimal portrait 3D scene and iPhone export | Planned |
+| Project planning and independent review | Completed |
+| Godot fundamentals | Planned |
+| Minimal portrait 3D scene and iPhone export | Setup in progress |
 | Movement, jump, and swim | Planned |
 | Ball retrieval and reward sequence | Planned |
 | Timer, difficulty, replay | Planned |
 | Original artwork and iPhone testing | Planned |
 | Android expansion | Later release |
 
-See [the learning log](docs/learning-log.md) and [project notes](docs/project-notes.md).
+See [the learning log](docs/learning-log.md), [project notes](docs/project-notes.md), [asset conventions](docs/asset-conventions.md), and [development guidance](AGENTS.md).
 
 ## Assets and licensing
 
