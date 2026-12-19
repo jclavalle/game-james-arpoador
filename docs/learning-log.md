@@ -15,5 +15,8 @@ This project is about learning each game-development system incrementally.
 ## Milestone 0 — Planning
 
 - Goal: review the game design and architecture; validate a minimal native iPhone build.
-- Proposed stack: Godot, GDScript, Git, and Xcode.
-- Status: independent review underway; no game code or device build validated yet.
+- Selected stack: Godot, GDScript, Git, and Xcode.
+- Status: independent review completed and accepted; no game code or device build validated yet.
+
+- Review decisions: simplified round phases and deterministic ball motion; minimal native smoke test before gameplay; measured fun gate; adaptable licensed assets after graybox.
+- Next evidence: editor cube scene and physical iPhone build. No device or code tests completed.
