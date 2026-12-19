@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d1wqjrpweol40"]
 
 [ext_resource type="Script" uid="uid://b7ctpoqebveg8" path="res://james.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://p8oyqlu8rog7" path="res://ball.gd" id="2_0xm2m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(6, 1, 6)
@@ -35,10 +36,26 @@ material = SubResource("StandardMaterial3D_272bh")
 radius = 0.25
 height = 0.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(1, 0.83137256, 0.23137255, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_h2yge")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0xm2m"]
+material = SubResource("StandardMaterial3D_1bvp3")
+radius = 0.25
+height = 1.8
+
 [node name="Main" type="Node3D" unique_id=385831130]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1190489419]
-transform = Transform3D(0.8571673, -0.2012414, 0.47409505, 0, 0.92050487, 0.39073113, -0.5150381, -0.33492196, 0.7890267, 3, 2.5, 5)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 6, 8)
 current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1047339723]
@@ -69,3 +86,12 @@ mesh = SubResource("CapsuleMesh_1bvp3")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="James" unique_id=275866364]
 mesh = SubResource("CapsuleMesh_lquwl")
+
+[node name="Ball" type="MeshInstance3D" parent="." unique_id=228861925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.15, 0)
+mesh = SubResource("SphereMesh_ig7tw")
+script = ExtResource("2_0xm2m")
+
+[node name="Julio" type="MeshInstance3D" parent="." unique_id=712986011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.9, 0)
+mesh = SubResource("CapsuleMesh_0xm2m")
