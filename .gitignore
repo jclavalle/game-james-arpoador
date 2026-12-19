@@ -19,7 +19,36 @@ export_credentials.cfg
 data_*/
 mono_crash.*.json
 
-# Export outputs
+# Export outputs and generated native builds
 *.exe
-# Uncomment if your project does not version PCK files as runtime dependencies.
-# *.pck
+*.pck
+*.ipa
+*.apk
+*.aab
+build/
+builds/
+exports/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+*.jks
+*.pem
+*.key
+*.p8
+
+# Personal reference photos are not public assets
+private/
+assets/private/
+assets/raw_private/
+
+# macOS
+.DS_Store
