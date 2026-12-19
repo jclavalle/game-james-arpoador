@@ -1,11 +1,41 @@
 [gd_scene format=3 uid="uid://d1wqjrpweol40"]
 
+[ext_resource type="Script" uid="uid://b7ctpoqebveg8" path="res://james.gd" id="1_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7dm0k"]
+albedo_color = Color(0.54901963, 0.5058824, 0.4627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_7dm0k")
+size = Vector3(6, 1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.22352941, 0.70980394, 0.6784314, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector3(100, 0.1, 100)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2yge"]
+radius = 0.25
+height = 0.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1bvp3"]
+radius = 0.25
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.45882353, 0.27058825, 0.1764706, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lquwl"]
+material = SubResource("StandardMaterial3D_272bh")
+radius = 0.25
+height = 0.8
 
 [node name="Main" type="Node3D" unique_id=385831130]
-
-[node name="TestCube" type="MeshInstance3D" parent="." unique_id=132575979]
-mesh = SubResource("BoxMesh_7dm0k")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1190489419]
 transform = Transform3D(0.8571673, -0.2012414, 0.47409505, 0, 0.92050487, 0.39073113, -0.5150381, -0.33492196, 0.7890267, 3, 2.5, 5)
@@ -13,3 +43,29 @@ current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1047339723]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="RockPlatform" type="StaticBody3D" parent="." unique_id=373804315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RockPlatform" unique_id=1985647638]
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RockPlatform" unique_id=2098915350]
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=91287920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, 0)
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="James" type="CharacterBody3D" parent="." unique_id=1822446830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="James" unique_id=1266458748]
+shape = SubResource("CapsuleShape3D_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="James" unique_id=946650476]
+mesh = SubResource("CapsuleMesh_1bvp3")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="James" unique_id=275866364]
+mesh = SubResource("CapsuleMesh_lquwl")
