@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="James - Arpoador Adventure"
+run/main_scene="uid://d1wqjrpweol40"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=540
+window/size/viewport_height=1117
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=1
 
 [gui]
 
