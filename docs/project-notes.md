@@ -16,8 +16,16 @@
 - Offline single-player; no backend, runtime AI, or unnecessary dependencies.
 - Prove camera, movement, and round mechanics using placeholders before investing in final 3D assets.
 - Keep private photos, credentials, signing files and local build artifacts out of Git.
-- Final engine configuration, balancing values, and milestone estimates are subject to independent review.
+- Godot 4.8 standard + typed GDScript selected; verify exact build/export templates and native deployment. Use Mobile renderer provisionally. Balancing and performance remain subject to device testing.
 
 ## Next step
 
-Reconcile review feedback before implementing the first scene. The first development checkpoint is a minimal portrait 3D scene running in the Godot editor and, if toolchain and signing are ready, on an iPhone.
+Independent review accepted. First checkpoint: a minimal portrait cube in Godot and on a physical iPhone. No gameplay yet.
+
+## Implementation decisions
+
+- Five round phases: ready, throwing, playing, celebrating, result. Timer starts once at water entry, stops at valid return with ball, and expiry wins ties. Retry recreates the game scene; pause uses the engine pause mechanism.
+- Scripted ball arc and floating, proximity pickup and attachment. Fixed markers for climb, approach, pet and drop; animation timeout fallback.
+- Mandatory off-screen ball and return indicators. Test five sample rounds before final difficulty tuning; keep the simple gameplay unless testing warrants a separately approved mechanic.
+- Adapt licensed rigged bases into recognizable semi-realistic characters; original high-detail modeling is optional later. Document licenses before adding assets.
+- Learning sequence: setup, hands-on Godot fundamentals, graybox movement/camera, jump/swim/fetch, timer/difficulty/retry, reward/feedback, environment, characters, QA; Android follows.
