@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://d1wqjrpweol40"]
 
+[ext_resource type="Script" uid="uid://dup4nk7w822ca" path="res://camera_follow.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://b7ctpoqebveg8" path="res://james.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://p8oyqlu8rog7" path="res://ball.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c4wfs77uni6m8" path="res://touch_controls.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bhewnq5hqms2c" path="res://virtual_joystick.gd" id="5_lquwl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(6, 1, 6)
@@ -57,6 +60,7 @@ height = 1.8
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1190489419]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 6, 8)
 current = true
+script = ExtResource("1_h2yge")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1047339723]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
@@ -101,3 +105,9 @@ mesh = SubResource("CapsuleMesh_0xm2m")
 [node name="TimerLabel" type="Label" parent="HUD" unique_id=1655899338]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="TouchControls" type="Node2D" parent="HUD" unique_id=1394116657]
+script = ExtResource("4_1bvp3")
+
+[node name="VirtualJoystick" type="Node2D" parent="HUD" unique_id=1867748329]
+script = ExtResource("5_lquwl")

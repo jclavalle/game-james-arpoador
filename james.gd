@@ -8,6 +8,8 @@ extends CharacterBody3D
 var is_swimming: bool = false
 
 @onready var rock_platform: StaticBody3D = $"../RockPlatform"
+@onready var joystick: Node2D = get_node_or_null("../HUD/VirtualJoystick") as Node2D
+
 
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector(
@@ -17,10 +19,17 @@ func _physics_process(delta: float) -> void:
 		"move_backward"
 	)
 
+	if joystick != null:
+		var touch_direction: Vector2 = joystick.get("direction")
+
+		if touch_direction.length() > 0.0:
+			direction = touch_direction
+
 	if is_swimming:
 		velocity.x = direction.x * swim_speed
 		velocity.z = direction.y * swim_speed
 		velocity.y = 0.0
+
 	else:
 		if not is_on_floor():
 			velocity += get_gravity() * delta
@@ -40,7 +49,9 @@ func _physics_process(delta: float) -> void:
 		print("James is swimming!")
 
 	elif is_swimming and direction.length_squared() > 0.0:
-		var travel_direction := Vector3(direction.x, 0.0, direction.y)
+		var travel_direction := Vector3(
+			direction.x, 0.0, direction.y
+		)
 
 		for i in range(get_slide_collision_count()):
 			var collision := get_slide_collision(i)
@@ -49,6 +60,7 @@ func _physics_process(delta: float) -> void:
 				if travel_direction.dot(collision.get_normal()) < -0.01:
 					climb_onto_rock()
 					break
+
 
 func climb_onto_rock() -> void:
 	global_position.x = clampf(global_position.x, -2.5, 2.5)
